@@ -1,6 +1,6 @@
 {
   "name": "dawnlyapp",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "description": "Download site for the Dawnly Android app, hosted on Cloudflare Pages",
   "license": "MIT",

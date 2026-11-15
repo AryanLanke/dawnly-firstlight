@@ -5,8 +5,12 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Fixed
-- The operations guide's `aapt` fallback example names the current APK (1.7.9), and its phone-testing example uses a placeholder address instead of a personal LAN IP.
+- The operations guide's `aapt` fallback example names the current APK, and its phone-testing example uses a placeholder address instead of a personal LAN IP.
 - Removed unused `catch` bindings in `scripts/lib/aapt.mjs`.
+
+## [1.9.0] - 2026-11-15
+
+Ships Dawnly app 1.9.0 (versionCode 30). The APK on the site is `Dawnly-v1.9.0.apk`, and the site's package version matches it. The app now rings its own alarms, runs several timers with a stopwatch, shows a live and world clock on Today, and works fully offline.
 
 ## [1.8.0] - 2026-11-07
 
