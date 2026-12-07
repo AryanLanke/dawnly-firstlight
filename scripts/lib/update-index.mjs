@@ -1,15 +1,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
-// Writes version, file name and size into the meta tags and the static download link.
+// Writes version, file name and size into the meta tags the page reads at load time.
+// The download link is not touched: it points at GitHub Releases and stays the same every version.
 export function updateIndex(indexPath, { version, fileName, sizeLabel }) {
   let html = readFileSync(indexPath, 'utf8');
   // Replacer functions keep values literal, so no "$" in a value is read as a group reference.
   const edits = [
     [/(<meta content=")[^"]*(" name="app-version")/, (m, a, b) => a + version + b],
     [/(<meta content=")[^"]*(" name="app-apk")/, (m, a, b) => a + fileName + b],
-    [/(<meta content=")[^"]*(" name="app-size")/, (m, a, b) => a + sizeLabel + b],
-    [/href="downloads\/Dawnly-v[^"]*\.apk"/g, () => `href="downloads/${fileName}"`],
-    [/download="Dawnly-v[^"]*\.apk"/g, () => `download="${fileName}"`]
+    [/(<meta content=")[^"]*(" name="app-size")/, (m, a, b) => a + sizeLabel + b]
   ];
 
   for (const [pattern, replacement] of edits) {

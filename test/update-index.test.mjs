@@ -10,10 +10,12 @@ import { updateIndex } from '../scripts/lib/update-index.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const moduleUrl = pathToFileURL(resolve(here, '..', 'scripts', 'lib', 'update-index.mjs')).href;
 
+const RELEASE_URL = 'https://github.com/AryanLanke/dawnly-firstlight/releases/latest';
+
 const FIXTURE = `<meta content="1.7.5" name="app-version"/>
 <meta content="Dawnly-v1.7.5.apk" name="app-apk"/>
 <meta content="3.3 MB" name="app-size"/>
-<a class="btn-cta" href="downloads/Dawnly-v1.7.5.apk" download="Dawnly-v1.7.5.apk" id="download-btn">
+<a class="btn-cta" href="${RELEASE_URL}" id="download-btn" rel="noopener">
 `;
 
 function fixtureFile(contents = FIXTURE) {
@@ -23,7 +25,7 @@ function fixtureFile(contents = FIXTURE) {
   return path;
 }
 
-test('updateIndex rewrites version, APK name, size and both download references', () => {
+test('updateIndex rewrites version, APK name and size, and leaves the download link alone', () => {
   const path = fixtureFile();
   updateIndex(path, { version: '1.8.0', fileName: 'Dawnly-v1.8.0.apk', sizeLabel: '4.1 MB' });
   const html = readFileSync(path, 'utf8');
@@ -31,8 +33,7 @@ test('updateIndex rewrites version, APK name, size and both download references'
   assert.match(html, /<meta content="1\.8\.0" name="app-version"\/>/);
   assert.match(html, /<meta content="Dawnly-v1\.8\.0\.apk" name="app-apk"\/>/);
   assert.match(html, /<meta content="4\.1 MB" name="app-size"\/>/);
-  assert.match(html, /href="downloads\/Dawnly-v1\.8\.0\.apk"/);
-  assert.match(html, /download="Dawnly-v1\.8\.0\.apk"/);
+  assert.ok(html.includes(`href="${RELEASE_URL}"`));
   assert.doesNotMatch(html, /1\.7\.5/);
 });
 
@@ -42,7 +43,7 @@ test('updateIndex keeps "$" in values literal instead of treating them as replac
   const html = readFileSync(path, 'utf8');
 
   assert.match(html, /<meta content="2\.0\.\$&" name="app-version"\/>/);
-  assert.match(html, /href="downloads\/Dawnly-v2\.0\.\$1\.apk"/);
+  assert.match(html, /<meta content="Dawnly-v2\.0\.\$1\.apk" name="app-apk"\/>/);
 });
 
 test('updateIndex exits non-zero and leaves the file untouched when a tag is missing', () => {

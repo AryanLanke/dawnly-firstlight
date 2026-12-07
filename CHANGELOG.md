@@ -8,6 +8,15 @@ All notable changes to this project are documented here. The format follows [Kee
 - The operations guide's `aapt` fallback example names the current APK, and its phone-testing example uses a placeholder address instead of a personal LAN IP.
 - Removed unused `catch` bindings in `scripts/lib/aapt.mjs`.
 
+## [1.9.1] - 2026-12-07
+
+Ships Dawnly app 1.9.1 (versionCode 31). The APK in `public/downloads/` is `Dawnly-v1.9.1.apk`.
+
+### Changed
+
+- The download button opens the GitHub release instead of linking an `.apk` from this page. LinkedIn was blocking posts that contained the homepage while it served a direct binary; the privacy page on the same domain was never affected.
+- `scripts/lib/update-index.mjs` no longer rewrites the local download link, because the release URL never changes between app versions.
+
 ## [1.9.0] - 2026-11-15
 
 Ships Dawnly app 1.9.0 (versionCode 30). The APK on the site is `Dawnly-v1.9.0.apk`, and the site's package version matches it. The app now rings its own alarms, runs several timers with a stopwatch, shows a live and world clock on Today, and works fully offline.

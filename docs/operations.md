@@ -9,12 +9,19 @@ All commands run from the project root. The first time on a machine, run `npm in
 1. Build the signed release APK.
 2. Drop it into `public/downloads/`. The file name doesn't matter.
 3. `npm run deploy`
+4. Publish the same APK as a GitHub release, so people download it from GitHub rather than from this domain:
+
+```powershell
+gh release create v<version> "public/downloads/Dawnly-v<version>.apk" --title "Dawnly <version>" --notes "What changed."
+```
+
+The download button points at `https://github.com/AryanLanke/dawnly-firstlight/releases/latest`, so it always lands on the newest release and never needs editing. Don't link an `.apk` from the page again: LinkedIn blocks posts whose landing page offers a direct binary, and it blocked this homepage for exactly that reason. The copy in `public/downloads/` stays only so links people already shared keep working.
 
 The script `scripts/sync-apk.mjs` then:
 
 - reads `versionName`, `versionCode` and the package name from the APK with `aapt`;
 - copies the file to `public/downloads/Dawnly-v<version>.apk` and deletes any other APK in that folder;
-- writes the version, file name and size into the `app-version`, `app-apk` and `app-size` meta tags in `public/index.html`, and updates the download link.
+- writes the version, file name and size into the `app-version`, `app-apk` and `app-size` meta tags in `public/index.html`.
 
 If `aapt` isn't installed, it falls back to the version in the file name (for example `Dawnly-v1.9.0.apk`). Set `AAPT_PATH` or `ANDROID_HOME` if it can't find `aapt`.
 

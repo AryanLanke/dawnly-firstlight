@@ -1,16 +1,13 @@
 import { recordDownload } from './download-api.js';
 
-// Runs inside the "Yes, download it" click, so the browser treats the APK request as user-initiated.
+// Runs inside the "Yes, download it" click, so the browser treats the navigation as user-initiated.
+// The APK lives on GitHub Releases, not on this domain, so neither browsers nor link scanners
+// ever see this site as a file host.
 function startDownload() {
   recordDownload();
 
   const btn = document.getElementById('download-btn');
-  const apk = document.createElement('a');
-  apk.href = btn.href;
-  apk.download = btn.download;
-  document.body.appendChild(apk);
-  apk.click();
-  apk.remove();
+  if (btn) window.open(btn.href, '_blank', 'noopener');
 }
 
 function closeDownloadDialog() {

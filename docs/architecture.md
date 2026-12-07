@@ -23,7 +23,7 @@ The site is a static page plus one small serverless function and one database ta
 1. **Page load.** `public/js/main.js` calls `GET /api/downloads`. The function reads `count` from D1 and returns `{"count": N}`. `odometer.js` shows it.
 2. **Visitor taps Download APK.** `download.js` opens a confirmation dialog ("Yes, download it" / "No, I was too afraid").
 3. **Visitor confirms.** The browser sends `POST /api/downloads`. The function checks the request's `Origin` (requests from other websites, and requests with no `Origin` at all, get 403), then runs one atomic SQL statement, `count = count + 1`, and returns the new total. The number on the page rolls up.
-4. **Straight after**, in the same click, the browser fetches `/downloads/Dawnly-vX.Y.Z.apk`. That is a plain static file. `_headers` gives it the Android package content type and `Content-Disposition: attachment`. Chrome on Android then shows its own "Downloading file" bar and "Download anyway?" prompt.
+4. **Straight after**, in the same click, `download.js` opens `https://github.com/AryanLanke/dawnly-firstlight/releases/latest` in a new tab. The APK is hosted on GitHub Releases, not on this domain, so no page here ever points at a binary. That is deliberate: LinkedIn blocks posts whose landing page links straight at an `.apk`, and it blocked this site's homepage for exactly that reason. Chrome on Android then shows its own "Downloading file" bar and "Download anyway?" prompt after the GitHub asset is tapped.
 
 ## What the number means
 
@@ -50,7 +50,7 @@ D1 holds one row with one integer. No IP address, user agent, cookie, or timesta
 | `public/js/app-meta.js` | Fills version and size from the `app-*` meta tags |
 | `public/js/odometer.js` | Renders the rolling digits |
 | `public/js/download-api.js` | The two `fetch` calls to `/api/downloads` |
-| `public/js/download.js` | Confirmation dialog and starting the APK download |
+| `public/js/download.js` | Confirmation dialog and opening the GitHub release page |
 | `functions/api/downloads.js` | `GET` and `POST` handlers |
 | `server/http.js` | JSON responses and the Origin check |
 | `server/download-stats.js` | The SQL for reading and incrementing the count |
@@ -62,4 +62,4 @@ The theme script `public/js/theme-init.js` is loaded as a classic, blocking scri
 
 `public/_headers` sends a strict CSP on every page: scripts, styles, fonts and connections are limited to `'self'`, with no inline script, inline style attributes, or inline event handlers. Keep it that way: put new JavaScript in `public/js/`, new styles in `public/css/`, and use classes instead of `style=""`. Fonts are served from `public/fonts/` and declared in `public/css/fonts.css`, so the page makes no requests to Google.
 
-`scripts/lib/update-index.mjs` edits `index.html` with regular expressions that match the `app-version`, `app-apk`, `app-size` meta tags and the `downloads/Dawnly-v….apk` link. Keep those lines in that shape.
+`scripts/lib/update-index.mjs` edits `index.html` with regular expressions that match the `app-version`, `app-apk`, `app-size` meta tags. Keep those lines in that shape. It deliberately does not touch the download link: that points at GitHub Releases, so it stays the same across versions.
